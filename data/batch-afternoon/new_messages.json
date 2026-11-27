@@ -1,0 +1,57 @@
+{
+  "note": "Messages that arrived after run 1 and before run 2. All fake.",
+  "from_ts": "2026-02-12T11:00:00+05:30",
+  "to_ts": "2026-02-16T11:00:00+05:30",
+  "new_leads": [
+    {
+      "lead_id": "L-508",
+      "name": "Zoya Siddiqui",
+      "phone": "+91 00000 22008",
+      "phone_note": "fake, do not call"
+    }
+  ],
+  "messages": [
+    {
+      "lead_id": "L-518",
+      "ts": "2026-02-13T13:05:00+05:30",
+      "from": "lead",
+      "sender": "Ravi Shekhawat",
+      "text": "band karo ye messages please"
+    },
+    {
+      "lead_id": "L-508",
+      "ts": "2026-02-13T15:00:00+05:30",
+      "from": "lead",
+      "sender": "Zoya Siddiqui",
+      "text": "Hello, friend ne number diya. 20 stocks ka EMA screener chahiye, price?"
+    },
+    {
+      "lead_id": "L-508",
+      "ts": "2026-02-14T11:15:00+05:30",
+      "from": "us",
+      "sender": "Karan",
+      "text": "Hi Zoya, welcome! 20 stocks ka EMA screener ₹7,000 ka hoga. Spec checklist bhejun?"
+    },
+    {
+      "lead_id": "L-512",
+      "ts": "2026-02-14T12:40:00+05:30",
+      "from": "lead",
+      "sender": "Kunal Deshpande",
+      "text": "Sorry bhai bahar tha. MT5 wale ka kitna hoga?"
+    },
+    {
+      "lead_id": "L-502",
+      "ts": "2026-02-14T18:45:00+05:30",
+      "from": "lead",
+      "sender": "Mohit Agarwal",
+      "text": "Yes interested. How many days will it take and how do I pay the advance?"
+    },
+    {
+      "lead_id": "L-512",
+      "ts": "2026-02-16T10:20:00+05:30",
+      "from": "us",
+      "sender": "Karan",
+      "text": "Koi baat nahi Kunal. MT5 wala bhi ₹5,500 ka hai. Spec bana doon?"
+    }
+  ]
+}

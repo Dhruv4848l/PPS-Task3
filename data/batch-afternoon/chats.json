@@ -1,0 +1,504 @@
+{
+  "company": "Kestrel Code Labs",
+  "timezone": "IST (+05:30)",
+  "exported_at": "2026-02-12T10:50:00+05:30",
+  "note": "All people and phone numbers are fake. Do not call or message them.",
+  "leads": [
+    {
+      "lead_id": "L-501",
+      "name": "Divya Reddy",
+      "phone": "+91 00000 22001",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-10T13:15:00+05:30",
+          "from": "lead",
+          "sender": "Divya Reddy",
+          "text": "I want the indicator to show a stop-loss line and move it up as price goes up. Price?"
+        },
+        {
+          "ts": "2026-02-11T11:40:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Divya, yes, a trailing stop-loss line is fine. It is ₹7,000 with alerts."
+        }
+      ]
+    },
+    {
+      "lead_id": "L-502",
+      "name": "Mohit Agarwal",
+      "phone": "+91 00000 22002",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-10T11:45:00+05:30",
+          "from": "lead",
+          "sender": "Mohit Agarwal",
+          "text": "Need VWAP bands with EMA cross signals. Rate?"
+        },
+        {
+          "ts": "2026-02-11T17:10:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Mohit, this one is ₹6,000 with alerts. Shall I send the spec?"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-503",
+      "name": "Ajay Chaudhary",
+      "phone": "+91 00000 22003",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-06T19:50:00+05:30",
+          "from": "lead",
+          "sender": "Ajay Chaudhary",
+          "text": "RSI divergence indicator ka kitna?"
+        },
+        {
+          "ts": "2026-02-07T10:40:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Ajay, RSI divergence indicator with alerts ka ₹6,000 hai. Spec banaun?"
+        },
+        {
+          "ts": "2026-02-09T10:40:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Ajay, quote dekha aapne? Chaho to call pe baat kar lete hain.",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-09T13:02:00+05:30",
+          "from": "lead",
+          "sender": "Ajay Chaudhary",
+          "text": "msg mat karo yaar, mujhe nahi chahiye"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-504",
+      "name": "Amit Khanna",
+      "phone": "+91 00000 22004",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-04T17:00:00+05:30",
+          "from": "lead",
+          "sender": "Amit Khanna",
+          "text": "Multi timeframe trend dashboard chahiye. Kitna?"
+        },
+        {
+          "ts": "2026-02-05T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Amit, MTF dashboard ka ₹7,500 hoga. Spec bhejun?"
+        },
+        {
+          "ts": "2026-02-06T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Amit, ₹7,500 theek hai? Call kar lein?",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-09T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Amit, humara process: spec, build, pehle aap test karo. Baat karein?",
+          "tag": "followup"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-505",
+      "name": "Swati Pillai",
+      "phone": "+91 00000 22005",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-01-30T13:00:00+05:30",
+          "from": "lead",
+          "sender": "Swati Pillai",
+          "text": "Need a backtest for my Nifty trend strategy in Pine."
+        },
+        {
+          "ts": "2026-01-31T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Swati, a strategy + backtest like this is ₹10,000. Shall I send the spec checklist?"
+        },
+        {
+          "ts": "2026-02-02T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Swati, does ₹10,000 work for you? Can do a call.",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-04T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Swati, short note on our process: spec, build, you test first. Shall we talk?",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-09T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Swati, last note from my side. Message us any time when ready.",
+          "tag": "followup"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-506",
+      "name": "Yash Thakkar",
+      "phone": "+91 00000 22006",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-05T10:30:00+05:30",
+          "from": "lead",
+          "sender": "Yash Thakkar",
+          "text": "Bollinger squeeze breakout indicator chahiye, price?"
+        },
+        {
+          "ts": "2026-02-06T11:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Yash, iska ₹6,000 hoga. 50% advance se start."
+        },
+        {
+          "ts": "2026-02-09T19:30:00+05:30",
+          "from": "lead",
+          "sender": "Yash Thakkar",
+          "text": "Advance paid ₹3,000 via UPI. Pls check."
+        },
+        {
+          "ts": "2026-02-10T10:15:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Payment received, thank you Yash! Nikhil will start now."
+        }
+      ]
+    },
+    {
+      "lead_id": "L-507",
+      "name": "Sunil Rawat",
+      "phone": "+91 00000 22007",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-06T14:20:00+05:30",
+          "from": "lead",
+          "sender": "Sunil Rawat",
+          "text": "Screener for Nifty 50 stocks with RSI and volume. Price?"
+        },
+        {
+          "ts": "2026-02-07T15:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Sunil, a Nifty 50 screener is ₹8,500. Shall we start?"
+        },
+        {
+          "ts": "2026-02-10T16:40:00+05:30",
+          "from": "lead",
+          "sender": "Sunil Rawat",
+          "text": "not now, leave it for now"
+        },
+        {
+          "ts": "2026-02-10T16:55:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Sure, no worries."
+        }
+      ]
+    },
+    {
+      "lead_id": "L-509",
+      "name": "Ritu Saxena",
+      "phone": "+91 00000 22009",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-11T18:30:00+05:30",
+          "from": "lead",
+          "sender": "Ritu Saxena",
+          "text": "Can I see a sample of an indicator you built?"
+        },
+        {
+          "ts": "2026-02-12T10:05:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Ritu, sharing two sample charts and our work steps. What would you like to build?"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-510",
+      "name": "Hemant Bhardwaj",
+      "phone": "+91 00000 22010",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-09T10:50:00+05:30",
+          "from": "lead",
+          "sender": "Hemant Bhardwaj",
+          "text": "My Pine strategy repaints. Can you fix it?"
+        },
+        {
+          "ts": "2026-02-32T16:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Hemant, repaint fix is ₹3,000. Please send the code."
+        }
+      ]
+    },
+    {
+      "lead_id": "L-511",
+      "name": "Isha Arora",
+      "phone": "+91 00000 22011",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-03T12:00:00+05:30",
+          "from": "lead",
+          "sender": "Isha Arora",
+          "text": "Do you build TradingView indicators for forex pairs?"
+        },
+        {
+          "ts": "2026-02-04T12:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Isha, yes, any symbol on TradingView. Custom indicators are ₹5,500 to ₹8,500 based on the rules. What do you need?"
+        },
+        {
+          "ts": "2026-02-05T12:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Isha, checking in. Want to share your idea so I can give an exact price?",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-07T12:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Isha, we work from a short spec you confirm, then you test before paying the balance. Shall we talk?",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-07T21:10:00+05:30",
+          "from": "lead",
+          "sender": "Isha Arora",
+          "text": "no more msgs pls. thx"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-512",
+      "name": "Kunal Deshpande",
+      "phone": "+91 00000 22012",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-07T16:20:00+05:30",
+          "from": "lead",
+          "sender": "Kunal Deshpande",
+          "text": "MT4 EA ke signals ko TradingView indicator bana sakte ho? Alerts ke saath."
+        },
+        {
+          "ts": "2026-02-09T16:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Kunal, haan. Sirf signals + alerts (auto trading nahi) ka ₹5,500 hoga."
+        },
+        {
+          "ts": "2026-02-10T11:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Kunal, ₹5,500 theek hai? Chaho to call pe samjha deta hoon.",
+          "tag": "followup"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-513",
+      "name": "Varun Bhatia",
+      "phone": "+91 00000 22013",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-07T11:00:00+05:30",
+          "from": "lead",
+          "sender": "Varun Bhatia",
+          "text": "Hi, I have an MT5 indicator. Can you convert it to Pine?"
+        },
+        {
+          "ts": "2026-02-09T13:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Varun, yes, MT5 to Pine is a regular job for us. For this file the price is ₹4,500. Shall we start the spec?"
+        },
+        {
+          "ts": "2026-02-10T11:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Varun, checking in on the ₹4,500 quote. Can we do a short call to go through it?",
+          "tag": "followup"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-514",
+      "name": "Pankaj Tiwari",
+      "phone": "+91 00000 22014",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-05T16:00:00+05:30",
+          "from": "lead",
+          "sender": "Pankaj Tiwari",
+          "text": "Bhai ek strategy backtest karni hai, opening range breakout wali. Kitna lagega?"
+        },
+        {
+          "ts": "2026-02-06T12:15:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Pankaj, aisi strategy + backtest ka ₹11,000 hoga. Aage badhna hai to spec checklist bhej deta hoon."
+        },
+        {
+          "ts": "2026-02-07T17:00:00+05:30",
+          "from": "lead",
+          "sender": "Pankaj Tiwari",
+          "text": "Theek hai, par is mahine budget nahi hai. Agle mahine karte hain."
+        },
+        {
+          "ts": "2026-02-07T17:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Bilkul Pankaj, koi baat nahi. Agle mahine message karta hoon."
+        }
+      ]
+    },
+    {
+      "lead_id": "L-515",
+      "name": "Shruti Menon",
+      "phone": "+91 00000 22015",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-04T14:00:00+05:30",
+          "from": "lead",
+          "sender": "Shruti Menon",
+          "text": "Hi, screener for 25 stocks, what's the price?"
+        },
+        {
+          "ts": "2026-02-05T11:10:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Shruti, for 25 stocks the screener is ₹8,000. Shall we go over the scan rules?"
+        },
+        {
+          "ts": "2026-02-06T11:15:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Shruti, did you get a chance to look at the quote?",
+          "tag": "followup"
+        },
+        {
+          "ts": "2026-02-06T20:40:00+05:30",
+          "from": "lead",
+          "sender": "Shruti Menon",
+          "text": "Not interested. Please don't message me again."
+        },
+        {
+          "ts": "2026-02-07T10:30:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Understood Shruti, sorry for the trouble."
+        }
+      ]
+    },
+    {
+      "lead_id": "L-516",
+      "name": "Nikita Shah",
+      "phone": "+91 00000 22016",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-09T12:10:00+05:30",
+          "from": "lead",
+          "sender": "Nikita Shah",
+          "text": "Hello, need an indicator on TradingView. Supertrend with volume filter, Bank Nifty 3 min. Rate kya hai?"
+        },
+        {
+          "ts": "2026-02-09T12:40:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Nikita, thanks! Kaunse signals chahiye chart pe, aur alerts bhi chahiye kya?"
+        },
+        {
+          "ts": "2026-02-10T18:05:00+05:30",
+          "from": "lead",
+          "sender": "Nikita Shah",
+          "text": "Buy sell arrows aur har arrow pe alert. Bas itna."
+        },
+        {
+          "ts": "2026-02-11T15:20:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Done. Is indicator ka price ₹6,500 hai. 50% advance se kaam start, balance source code se pehle. Spec bhej doon confirm karne ke liye?"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-517",
+      "name": "Prakash Jadhav",
+      "phone": "+91 00000 22017",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-09T14:50:00+05:30",
+          "from": "lead",
+          "sender": "Prakash Jadhav",
+          "text": "market band hone ke baad bhi signal dikhega? kitna lagega?"
+        },
+        {
+          "ts": "2026-02-10T12:20:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Prakash, signal last candle close pe dikhega. Price ₹5,500 hai."
+        },
+        {
+          "ts": "2026-02-11T12:20:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Prakash, quote theek laga? Ek call kar lein?",
+          "tag": "followup"
+        }
+      ]
+    },
+    {
+      "lead_id": "L-518",
+      "name": "Ravi Shekhawat",
+      "phone": "+91 00000 22018",
+      "phone_note": "fake, do not call",
+      "messages": [
+        {
+          "ts": "2026-02-10T15:00:00+05:30",
+          "from": "lead",
+          "sender": "Ravi Shekhawat",
+          "text": "Mera purana Pine code v4 me hai, error de raha hai. Fix ka kitna?"
+        },
+        {
+          "ts": "2026-02-11T12:00:00+05:30",
+          "from": "us",
+          "sender": "Karan",
+          "text": "Hi Ravi, v4 se v6 upgrade + fix ka ₹2,500 hoga. Code share kar do."
+        }
+      ]
+    }
+  ]
+}
