@@ -96,7 +96,7 @@ class State:
         data = {"runs": {str(k): self.runs[k] for k in sorted(self.runs)}}
         fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=".sent-", suffix=".tmp")
         try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
                 f.write("\n")
             os.replace(tmp, self.path)

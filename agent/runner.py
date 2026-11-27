@@ -25,6 +25,13 @@ CSV_COLUMNS = ["lead_id", "action", "followup_no", "next_due", "reason", "messag
 ROOT = Path(__file__).resolve().parent.parent
 
 
+class LFFileHandler(logging.FileHandler):
+    """FileHandler that writes \\n line endings on every OS (byte-identical re-runs)."""
+
+    def _open(self):
+        return open(self.baseFilename, self.mode, encoding=self.encoding, newline="\n")
+
+
 class NotHistoryOnly(logging.Filter):
     def filter(self, record):
         return not getattr(record, "history_only", False)
@@ -35,10 +42,10 @@ def setup_logging(run_log: Path, history_log: Path) -> list[logging.Handler]:
     history log: appended, with clock times and first-run / re-run lines (git-ignored)."""
     run_log.parent.mkdir(parents=True, exist_ok=True)
     history_log.parent.mkdir(parents=True, exist_ok=True)
-    file_h = logging.FileHandler(run_log, mode="w", encoding="utf-8")
+    file_h = LFFileHandler(run_log, mode="w", encoding="utf-8")
     file_h.setFormatter(logging.Formatter("%(levelname)-7s %(name)s: %(message)s"))
     file_h.addFilter(NotHistoryOnly())
-    hist_h = logging.FileHandler(history_log, mode="a", encoding="utf-8")
+    hist_h = LFFileHandler(history_log, mode="a", encoding="utf-8")
     hist_h.setFormatter(logging.Formatter("%(asctime)s %(levelname)-7s %(name)s: %(message)s"))
     stream = sys.stderr
     if hasattr(stream, "reconfigure"):
