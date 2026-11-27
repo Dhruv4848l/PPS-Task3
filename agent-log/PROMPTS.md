@@ -174,3 +174,13 @@ Yes, step 10
 **Done:** Step 10. Re-derived every lead's decision for runs 1–3 from the raw chats and the real calendar, and wrote the rule and date trace in DECISION-CHECK.md. Comparing the hand table with the committed decisions.csv files gave 0 mismatches (17/18/18 rows).
 **Files:** `DECISION-CHECK.md` (new), `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -c calendar` (Jan–Mar 2026), a script comparing the hand table with the CSVs, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 13 — Fri Nov 27 16:55:00 IST 2026
+
+```text
+Yes, step 11
+```
+
+**Done:** Step 11. Wrote README.md (run commands, options, exit codes, tests, outputs, design, 16 choices) and AGENT-NOTES.md (self-caught fixes a–f, plus the plan review). The user's own correction is left as a TO FILL IN section, because the user hasn't corrected the agent yet in this session and the agent must not invent one. Tests: 65 passed with pytest. A5 mutations (an expected date in a test, WORK_END 19→18, the late rule removed) each made tests fail, and everything passed again after undoing.
+**Files:** `README.md`, `AGENT-NOTES.md` (new), `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -m pytest -q`, 3 sed mutations + `git checkout` to undo, a fresh clone into the scratchpad running the README commands, `git commit -F .git/COMMIT_DRAFT.txt`.
