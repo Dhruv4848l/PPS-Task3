@@ -163,3 +163,14 @@ Yes, step 9
 **Files:** `agent/runner.py`, `agent/state.py`, `tests/test_runner.py`, `.gitignore`, `.gitattributes`, `out/run-1..3/*`, `state/sent.json`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -m unittest` (65 OK), `python followup.py --run 1/2/3`, an output check script, `git add --renormalize`, `git commit -F .git/COMMIT_DRAFT.txt`, then a PowerShell re-run with `git status --porcelain`.
 **Self-fix:** git warned that run.log and sent.json were written with CRLF on Windows, so they weren't byte-identical to the committed LF files. Both writers now use LF. Committed separately.
+**A3 check (separate PowerShell):** after the re-run of runs 1–3, `git status --porcelain` was empty. After deleting out/ but keeping state/ and re-running, git status was still empty and the file hashes matched (Compare-Object printed nothing). Row and outbox counts did not grow (17/6, 18/6, 18/8). The A4 silent-except search found nothing.
+
+## Prompt 12 — Fri Nov 27 16:53:40 IST 2026
+
+```text
+Yes, step 10
+```
+
+**Done:** Step 10. Re-derived every lead's decision for runs 1–3 from the raw chats and the real calendar, and wrote the rule and date trace in DECISION-CHECK.md. Comparing the hand table with the committed decisions.csv files gave 0 mismatches (17/18/18 rows).
+**Files:** `DECISION-CHECK.md` (new), `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -c calendar` (Jan–Mar 2026), a script comparing the hand table with the CSVs, `git commit -F .git/COMMIT_DRAFT.txt`.
