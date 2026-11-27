@@ -51,6 +51,7 @@ def _context(lead: Lead, start: Message | None) -> dict:
         "language": classify.detect_language(lead_texts, our_texts),
         "price": classify.find_price(start.text) if start else None,
         "start_text": start.text if start else "",
+        "our_texts": [m.text for m in lead.messages if m.frm == "us"],
     }
 
 

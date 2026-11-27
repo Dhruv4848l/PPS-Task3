@@ -142,3 +142,13 @@ Yes, step 7
 **Done:** Built step 7: the sent-state record (`agent/state.py`, state/sent.json keyed by run, atomic writes, run-order and conflict checks) plus the runner and CLI (`agent/runner.py`, `followup.py`). Message text is still a placeholder until step 8. Part D4 checked by hand with the CLI, writing to the scratchpad: run 1 twice, 1→2→3 then run 2 again, and delete out/ but keep state all give identical files and 0 new outbox lines; the broken copy makes only L-507 (and L-510) HUMAN and logs it. 56 tests pass.
 **Files:** `agent/state.py`, `agent/runner.py`, `agent/messages.py` (placeholder), `followup.py`, `tests/test_runner.py`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -m unittest` (56 OK), `python followup.py --run 1/2/3` with scratchpad `--out-dir`/`--state`, `md5sum` comparisons, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 10 — Fri Nov 27 16:48:21 IST 2026
+
+```text
+Yes, step 8
+```
+
+**Done:** Built step 8: English and Hinglish templates for FU1 (with/without price), FU2, FU3 and the come-back message (`agent/messages.py`). A guard blocks long, unsigned or promising messages, and a second variant is used if the first was already sent to the lead. Printed all 20 run 1–3 messages and checked Part D3 (language, signature, content per step, promise grep). 65 tests pass.
+**Files:** `agent/messages.py`, `agent/decide.py` (our earlier texts added to the context), `tests/test_messages.py`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -m unittest` (65 OK), a message print for runs 1–3, `git commit -F .git/COMMIT_DRAFT.txt`.
