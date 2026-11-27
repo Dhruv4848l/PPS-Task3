@@ -51,7 +51,7 @@ would change a run that later runs already depend on (the inputs changed), so no
 python -m pytest -v
 ```
 
-(or `python -m unittest -v`). The 65 tests use only the local data and temp folders.
+(or `python -m unittest -v`). The 68 tests use only the local data and temp folders.
 
 | File | What it checks |
 |---|---|
@@ -97,7 +97,7 @@ followup.py → agent/runner.py
 
 1. **L-507, "not now, leave it for now" → HUMAN** (rule 11). It isn't clearly a stop, and it isn't "next month" (no month is given), so Karan decides.
 2. **Working hours are 10:00 ≤ t < 19:00.** 19:00 itself is not sendable.
-3. **A question about paying is not "paid".** L-502 asks "how do I pay the advance?". Only a statement counts ("Advance paid ₹3,000", or our "Payment received"). He goes to HUMAN in runs 2 and 3 (rule 12).
+3. **Only a confirmed payment is "paid".** The lead's text is checked sentence by sentence. A question ("When does the remaining balance need to be paid?"), a future payment ("will be paid") or a negation ("not paid yet") does not count. "I have paid the advance", "Advance paid ₹3,000" and our "Payment received" do. L-502 ("how do I pay the advance?") goes to HUMAN in runs 2 and 3 (rule 12). This was tightened after a user correction (see AGENT-NOTES.md).
 4. **Stops and payments are checked across the whole chat**, not just the last message. A stop is forever, even if we wrote after it (L-515) or the lead's stop came after our follow-up (L-503).
 5. **"Unclear" and "next month" read the lead's last message.** A newer, clear message from the lead replaces an older one.
 6. **No new lead messages between run 2 and run 3.** `new_messages.json` stops at 16 Feb 11:00, so run 3 knows only our own run 2 sends.

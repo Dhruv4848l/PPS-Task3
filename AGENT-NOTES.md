@@ -3,17 +3,22 @@
 Coding agent: Claude Code (desktop app). The full prompt log is in `agent-log/PROMPTS.md`,
 and every commit lists the prompts behind it.
 
-## 1. My correction
+## 1. My correction: paid detection gave a wrong STOP (Prompt 15)
 
-> **TO FILL IN (by me, not the agent).** The handout and TEST-CHECKLIST Part E ask for a *real*
-> mistake that **I** found in the agent's output, with what I saw and what I changed.
-> Copy it here from `TRACKER.md` → "Agent mistakes caught".
-
-- **Where** (file / step / prompt number):
-- **What the agent produced:**
-- **What was wrong, and how I noticed:**
-- **What I changed or told it to change:**
-- **How I checked the fix:**
+- **Where:** `agent/classify.py`, `says_paid()`, which feeds rule 10 in `agent/decide.py`. It was built in step 6 (Prompt 8).
+- **What the agent produced:** the agent's own pattern list included a bare `r"\bpaid\b"`, and only negations ("not paid") were excluded. The agent's test covered only "how do I pay the advance?", which never contains the word *paid*, so the gap was hidden.
+- **What was wrong, and how I noticed:** I tested a lead whose latest, unanswered message was *"When does the remaining balance need to be paid?"* The agent returned **STOP (rule 10, paid)**. That's wrong. It is a question about a payment still to come, so nobody has paid. The lead is waiting for an answer, so it should be **HUMAN (rule 12)**. A wrong STOP is the worst failure here, because rule 10 means we never follow up a hot lead again.
+- **What I told it to change:** fix the paid detection. Keep STOP for confirmed payments such as *"I have paid the advance."* Add regression tests for both cases and run the suite.
+- **What the agent changed:** `says_paid()` now checks the lead's text sentence by sentence. A sentence counts as paid only if it is a statement (no `?`), is not negated, and doesn't talk about a payment still to come (`PAID_NOT_YET`: "to be paid", "will be paid", "need to", "when", "how", "kab", …). Our own "Payment received" still counts as before.
+- **How it was checked:**
+  - Before the fix, reproduced it: the balance question → STOP rule 10.
+  - New tests in `tests/test_decide.py`:
+    - `test_regression_balance_question_is_human_rule_12` → HUMAN, rule 12.
+    - `test_regression_confirmed_payment_is_stop_rule_10` → STOP, rule 10.
+    - `test_regression_paid_wording_variants`: 7 not-paid wordings and 4 paid ones, including "I have paid the advance. When will you start?"
+  - Ran the new tests against the **old** `classify.py`: the balance-question test and its variants fail (6 failures counting subtests).
+  - With the fix, the full suite passes (68 tests).
+  - Re-ran runs 1–3: the outputs are byte-identical. L-506's "Advance paid ₹3,000 via UPI" is still STOP, and L-502 is still HUMAN.
 
 ## 2. Problems found in the agent's own output during the build
 

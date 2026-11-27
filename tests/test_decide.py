@@ -161,6 +161,44 @@ class TestEdgeCases(unittest.TestCase):
         self.assertFalse(classify.says_paid("not paid yet", "lead"))
         self.assertTrue(classify.says_paid("Advance paid ₹3,000 via UPI", "lead"))
 
+    # Regression, Prompt 15 (user's correction): a question about a future payment
+    # used to match the bare "paid" pattern and wrongly STOP the lead under rule 10.
+    def test_regression_balance_question_is_human_rule_12(self):
+        lead = self.lead(("2026-02-10T12:00:00+05:30", "us", "It is ₹6,000. 50% advance to start.", None),
+                         ("2026-02-11T12:00:00+05:30", "lead",
+                          "When does the remaining balance need to be paid?", None))
+        d = decide(lead, parse_ts("2026-02-12T11:00:00+05:30"))
+        self.assertEqual((d.action, d.rule, d.followup_no, d.next_due), ("HUMAN", "12", "", None))
+
+    def test_regression_confirmed_payment_is_stop_rule_10(self):
+        lead = self.lead(("2026-02-10T12:00:00+05:30", "us", "It is ₹6,000. 50% advance to start.", None),
+                         ("2026-02-11T12:00:00+05:30", "lead", "I have paid the advance.", None))
+        d = decide(lead, parse_ts("2026-02-12T11:00:00+05:30"))
+        self.assertEqual((d.action, d.rule, d.followup_no, d.next_due), ("STOP", "10", "", None))
+
+    def test_regression_paid_wording_variants(self):
+        not_paid = [
+            "When does the remaining balance need to be paid?",
+            "When does the remaining balance need to be paid",  # no question mark
+            "Does the advance have to be paid before you start?",
+            "The balance will be paid after testing",
+            "Is the advance paid by UPI or bank?",
+            "I haven't paid the advance yet.",
+            "balance kab pay karna hai",
+        ]
+        paid = [
+            "I have paid the advance.",
+            "Paid ₹3,250 just now",
+            "Advance bhej diya, check karo",
+            "Hi. I have paid the advance. When will you start?",  # paid sentence + a question
+        ]
+        for text in not_paid:
+            with self.subTest(text=text):
+                self.assertFalse(classify.says_paid(text, "lead"))
+        for text in paid:
+            with self.subTest(text=text):
+                self.assertTrue(classify.says_paid(text, "lead"))
+
     def test_stop_wins_over_unanswered_lead_message(self):
         lead = self.lead(("2026-02-10T12:00:00+05:30", "us", "₹5,000", None),
                          ("2026-02-11T12:00:00+05:30", "lead", "please don't message me", None))

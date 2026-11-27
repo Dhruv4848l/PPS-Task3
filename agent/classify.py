@@ -30,6 +30,12 @@ PAID_LEAD_PATTERNS = [
     r"\btransferred\b",
 ]
 PAID_NEGATION = r"\b(not|haven'?t|havent|didn'?t|didnt|never|nahi|nahin)\b[^.?!]{0,20}\b(paid|pay|transfer)"
+# A payment still to come, or asked about, is not a payment: "need to be paid", "will be paid",
+# "when do I pay", "kab pay karna hai". (Found by the user: Prompt 15.)
+PAID_NOT_YET = (r"\b(to\s+be|will\s+be|will|need|needs|should|must|shall|going\s+to|have\s+to|"
+                r"has\s+to|can\s+i|could\s+i|how|when|where|kab|kaise)\b[^.?!]{0,40}"
+                r"\b(paid|pay|transfer)")
+SENTENCE_SPLIT = re.compile(r"(?<=[.?!\n])\s*")
 PAID_US_PATTERNS = [
     r"\bpayment\s+received\b",
     r"\b(advance|payment)\s+(mil\s+gaya|mila|aa\s+gaya)\b",
@@ -78,12 +84,23 @@ def is_stop_request(text: str) -> bool:
 
 
 def says_paid(text: str, frm: str) -> bool:
+    """Rule 10. True only for a confirmed payment.
+
+    The lead's text is checked sentence by sentence. A sentence counts only if it is a
+    statement (no '?'), is not negated ("not paid yet"), and is not about a payment
+    still to come ("When does the balance need to be paid?").
+    """
     t = text.lower()
     if frm == "us":
         return _any(PAID_US_PATTERNS, t)
-    if re.search(PAID_NEGATION, t):
-        return False
-    return _any(PAID_LEAD_PATTERNS, t)
+    for sentence in SENTENCE_SPLIT.split(t):
+        if not sentence or "?" in sentence:
+            continue
+        if re.search(PAID_NEGATION, sentence) or re.search(PAID_NOT_YET, sentence):
+            continue
+        if _any(PAID_LEAD_PATTERNS, sentence):
+            return True
+    return False
 
 
 def asks_next_month(text: str) -> bool:

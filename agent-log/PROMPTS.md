@@ -184,3 +184,25 @@ Yes, step 11
 **Done:** Step 11. Wrote README.md (run commands, options, exit codes, tests, outputs, design, 16 choices) and AGENT-NOTES.md (self-caught fixes a–f, plus the plan review). The user's own correction is left as a TO FILL IN section, because the user hasn't corrected the agent yet in this session and the agent must not invent one. Tests: 65 passed with pytest. A5 mutations (an expected date in a test, WORK_END 19→18, the late rule removed) each made tests fail, and everything passed again after undoing.
 **Files:** `README.md`, `AGENT-NOTES.md` (new), `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -m pytest -q`, 3 sed mutations + `git checkout` to undo, a fresh clone into the scratchpad running the README commands, `git commit -F .git/COMMIT_DRAFT.txt`.
+**A6 clone check (after commit 08572ad):** in a fresh `git clone` in the scratchpad, runs 1–3 exit 0 and git status is empty. With state/ and out/ deleted and runs 1→2→3 redone from zero, git status is still empty (byte-identical to the committed outputs). pytest: 65 passed.
+
+## Prompt 14 — Fri Nov 27 16:57:45 IST 2026
+
+```text
+I'll tell you one
+```
+
+**Done:** Nothing changed. Waiting for the user to describe the correction.
+**Files:** `agent-log/PROMPTS.md`.
+**Commands:** `date`.
+
+## Prompt 15 — Fri Nov 27 17:00:54 IST 2026
+
+```text
+Please fix the paid detection in agent/classify.py. I tested “When does the remaining balance need to be paid?” as the lead’s latest unanswered message. It returned STOP under Rule 10, but it should return HUMAN under Rule 12. Keep STOP for confirmed payments such as “I have paid the advance.” Add regression tests for both cases and run the suite.
+```
+
+**Done:** Reproduced the wrong STOP (rule 10) for "When does the remaining balance need to be paid?". Fixed `says_paid()` to check sentence by sentence, skipping questions, negations and payments still to come. Added 3 regression tests: the balance question → HUMAN rule 12, "I have paid the advance." → STOP rule 10, and 11 wording variants. They fail on the old code and pass on the new. Suite: 68 passed. Runs 1–3 re-run with unchanged outputs. Wrote the correction into AGENT-NOTES.md section 1 and README choice 3.
+**Correction:** User found that paid detection treated a question about a future payment as paid (wrong STOP under rule 10). Fixed as above.
+**Files:** `agent/classify.py`, `tests/test_decide.py`, `AGENT-NOTES.md`, `README.md`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, a reproduction script, `python -m pytest -q` (68 passed), regression tests run against the HEAD classify.py (6 failed), `python followup.py --run 1/2/3`, `git status`, `git commit -F .git/COMMIT_DRAFT.txt`.
