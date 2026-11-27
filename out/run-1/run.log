@@ -1,0 +1,21 @@
+INFO    followup: === run 1 at 2026-02-12T11:00:00+05:30, data data/batch-afternoon
+ERROR   followup.loader: L-510: chats.json message #2: bad timestamp '2026-02-32T16:00:00+05:30' (day 32 must be in range 1..28 for month 2 in year 2026)
+INFO    followup.loader: run 1: loaded 17 leads from chats.json
+INFO    followup: L-501 SEND  1 2026-02-14 Follow-up 1 due Thu 12 Feb, sending today (our message of Wed 11 Feb, no reply)
+INFO    followup: L-502 SEND  1 2026-02-14 Follow-up 1 due Thu 12 Feb, sending today (our message of Wed 11 Feb, no reply)
+INFO    followup: L-503 STOP               Lead asked us to stop on Mon 9 Feb: "msg mat karo yaar, mujhe nahi chahiye"
+INFO    followup: L-504 WAIT  3 2026-02-13 Follow-up 3 due Fri 13 Feb (7 working days after our message of Thu 5 Feb)
+INFO    followup: L-505 STOP               All 3 follow-ups sent after our message of Sat 31 Jan, no reply
+INFO    followup: L-506 STOP               Lead has paid (Mon 9 Feb: "Advance paid ₹3,000 via UPI. Pls check."). No sales follow-ups
+INFO    followup: L-507 HUMAN              Unclear if the lead wants us to stop or come back later: "not now, leave it for now". Karan to decide
+INFO    followup: L-509 WAIT  1 2026-02-13 Follow-up 1 due Fri 13 Feb (1 working day after our message of Thu 12 Feb)
+INFO    followup: L-510 HUMAN              Broken data: chats.json message #2: bad timestamp '2026-02-32T16:00:00+05:30' (day 32 must be in range 1..28 for month 2 in year 2026)
+INFO    followup: L-511 STOP               Lead asked us to stop on Sat 7 Feb: "no more msgs pls. thx"
+INFO    followup: L-512 SEND  2 2026-02-17 Follow-up 2 due Thu 12 Feb, sending today (our message of Mon 9 Feb, no reply)
+INFO    followup: L-513 SEND  2 2026-02-17 Follow-up 2 due Thu 12 Feb, sending today (our message of Mon 9 Feb, no reply)
+INFO    followup: L-514 WAIT  C 2026-03-02 Lead asked to come back next month on Sat 7 Feb. Come-back message due Mon 2 Mar
+INFO    followup: L-515 STOP               Lead asked us to stop on Fri 6 Feb: "Not interested. Please don't message me again."
+INFO    followup: L-516 SEND  1 2026-02-14 Follow-up 1 due Thu 12 Feb, sending today (our message of Wed 11 Feb, no reply)
+INFO    followup: L-517 WAIT  2 2026-02-13 Follow-up 2 due Fri 13 Feb (3 working days after our message of Tue 10 Feb)
+INFO    followup: L-518 SEND  1 2026-02-14 Follow-up 1 due Thu 12 Feb, sending today (our message of Wed 11 Feb, no reply)
+INFO    followup: run 1 done: {'SEND': 6, 'WAIT': 4, 'STOP': 5, 'HUMAN': 2}. Outbox has 6 messages.

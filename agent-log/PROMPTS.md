@@ -152,3 +152,13 @@ Yes, step 8
 **Done:** Built step 8: English and Hinglish templates for FU1 (with/without price), FU2, FU3 and the come-back message (`agent/messages.py`). A guard blocks long, unsigned or promising messages, and a second variant is used if the first was already sent to the lead. Printed all 20 run 1–3 messages and checked Part D3 (language, signature, content per step, promise grep). 65 tests pass.
 **Files:** `agent/messages.py`, `agent/decide.py` (our earlier texts added to the context), `tests/test_messages.py`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -m unittest` (65 OK), a message print for runs 1–3, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 11 — Fri Nov 27 16:50:29 IST 2026
+
+```text
+Yes, step 9
+```
+
+**Done:** Step 9. Before the real runs, fixed run.log so a re-run gives the same file (checklist A3): it's now rewritten each run with no clock times, and first-run/re-run lines go to a git-ignored `logs/followup.log`. Added `.gitattributes` (LF). Ran runs 1→2→3 into out/ and state/. All rows match PLAN.md, the CSV matches the outbox, and no promises or unsigned messages were found. Then the A3 re-run check from a separate shell (below).
+**Files:** `agent/runner.py`, `agent/state.py`, `tests/test_runner.py`, `.gitignore`, `.gitattributes`, `out/run-1..3/*`, `state/sent.json`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -m unittest` (65 OK), `python followup.py --run 1/2/3`, an output check script, `git add --renormalize`, `git commit -F .git/COMMIT_DRAFT.txt`, then a PowerShell re-run with `git status --porcelain`.

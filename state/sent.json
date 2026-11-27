@@ -1,0 +1,159 @@
+{
+  "runs": {
+    "1": {
+      "at": "2026-02-12T11:00:00+05:30",
+      "sends": [
+        {
+          "lead_id": "L-501",
+          "followup_no": "1",
+          "ts": "2026-02-12T11:00:00+05:30",
+          "language": "english",
+          "text": "Hi Divya, following up on my last message. Does the ₹7,000 quote work for you? Happy to do a short call to go over it. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-502",
+          "followup_no": "1",
+          "ts": "2026-02-12T11:00:00+05:30",
+          "language": "english",
+          "text": "Hi Mohit, following up on my last message. Does the ₹6,000 quote work for you? Happy to do a short call to go over it. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-512",
+          "followup_no": "2",
+          "ts": "2026-02-12T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Kunal, ek kaam ki baat: hum pehle short spec banate hain jo aap confirm karte ho, aur balance se pehle aap khud apne chart pe test kar lete ho. Ek quick call karein? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-513",
+          "followup_no": "2",
+          "ts": "2026-02-12T11:00:00+05:30",
+          "language": "english",
+          "text": "Hi Varun, one thing that helps: we first write a short spec you confirm, and you test the script on your own chart before paying the balance. Shall we do a quick call? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-516",
+          "followup_no": "1",
+          "ts": "2026-02-12T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Nikita, ₹6,500 wala quote kaisa laga? Chaho to ek short call pe baat kar lete hain. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-518",
+          "followup_no": "1",
+          "ts": "2026-02-12T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Ravi, ₹2,500 wala quote kaisa laga? Chaho to ek short call pe baat kar lete hain. - Karan, Kestrel Code Labs"
+        }
+      ]
+    },
+    "2": {
+      "at": "2026-02-16T11:00:00+05:30",
+      "sends": [
+        {
+          "lead_id": "L-501",
+          "followup_no": "2",
+          "ts": "2026-02-16T11:00:00+05:30",
+          "language": "english",
+          "text": "Hi Divya, one thing that helps: we first write a short spec you confirm, and you test the script on your own chart before paying the balance. Shall we do a quick call? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-504",
+          "followup_no": "3",
+          "ts": "2026-02-16T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Amit, is baare mein yeh mera last message hai. Koi pressure nahi, jab bhi ready ho, kabhi bhi message kar dena. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-508",
+          "followup_no": "1",
+          "ts": "2026-02-16T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Zoya, ₹7,000 wala quote kaisa laga? Chaho to ek short call pe baat kar lete hain. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-509",
+          "followup_no": "1",
+          "ts": "2026-02-16T11:00:00+05:30",
+          "language": "english",
+          "text": "Hi Ritu, just checking in on my last message. Any questions? Happy to do a short call. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-516",
+          "followup_no": "2",
+          "ts": "2026-02-16T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Nikita, ek kaam ki baat: hum pehle short spec banate hain jo aap confirm karte ho, aur balance se pehle aap khud apne chart pe test kar lete ho. Ek quick call karein? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-517",
+          "followup_no": "2",
+          "ts": "2026-02-16T11:00:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Prakash, ek kaam ki baat: hum pehle short spec banate hain jo aap confirm karte ho, aur balance se pehle aap khud apne chart pe test kar lete ho. Ek quick call karein? - Karan, Kestrel Code Labs"
+        }
+      ]
+    },
+    "3": {
+      "at": "2026-03-02T10:30:00+05:30",
+      "sends": [
+        {
+          "lead_id": "L-501",
+          "followup_no": "3",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "english",
+          "text": "Hi Divya, this is my last note on this. No pressure at all. Whenever you're ready, message us any time. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-508",
+          "followup_no": "2",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Zoya, ek kaam ki baat: hum pehle short spec banate hain jo aap confirm karte ho, aur balance se pehle aap khud apne chart pe test kar lete ho. Ek quick call karein? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-509",
+          "followup_no": "2",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "english",
+          "text": "Hi Ritu, one thing that helps: we first write a short spec you confirm, and you test the script on your own chart before paying the balance. Shall we do a quick call? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-512",
+          "followup_no": "1",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Kunal, ₹5,500 wala quote kaisa laga? Chaho to ek short call pe baat kar lete hain. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-513",
+          "followup_no": "3",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "english",
+          "text": "Hi Varun, this is my last note on this. No pressure at all. Whenever you're ready, message us any time. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-514",
+          "followup_no": "C",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Pankaj, aapne kaha tha is mahine baat karte hain. Kya ab aage badhne ka sahi time hai? - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-516",
+          "followup_no": "3",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Nikita, is baare mein yeh mera last message hai. Koi pressure nahi, jab bhi ready ho, kabhi bhi message kar dena. - Karan, Kestrel Code Labs"
+        },
+        {
+          "lead_id": "L-517",
+          "followup_no": "3",
+          "ts": "2026-03-02T10:30:00+05:30",
+          "language": "hinglish",
+          "text": "Hi Prakash, is baare mein yeh mera last message hai. Koi pressure nahi, jab bhi ready ho, kabhi bhi message kar dena. - Karan, Kestrel Code Labs"
+        }
+      ]
+    }
+  }
+}

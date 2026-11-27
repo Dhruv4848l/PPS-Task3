@@ -23,6 +23,7 @@ from agent.decide import COMEBACK_TAG
 from agent.loader import Lead, Message
 
 log = logging.getLogger("followup.state")
+HISTORY = {"history_only": True}  # differs between first run and re-run: not in run.log
 
 NEW, SAME, REPLACED = "new", "same", "replaced"
 
@@ -42,7 +43,7 @@ class State:
 
     def load(self) -> "State":
         if not self.path.exists():
-            log.info("no state file at %s, starting empty", self.path)
+            log.info("no state file at %s, starting empty", self.path, extra=HISTORY)
             return self
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))
@@ -76,7 +77,7 @@ class State:
         old = self.runs.get(run_no)
         if old == entry:
             log.info("run %d already recorded with the same %d sends: re-run, nothing new sent",
-                     run_no, len(sends))
+                     run_no, len(sends), extra=HISTORY)
             return SAME
         if old is not None:
             later = [n for n in self.runs if n > run_no]
@@ -84,7 +85,8 @@ class State:
                 raise StateConflict(
                     f"run {run_no} would change ({len(old['sends'])} -> {len(sends)} sends) but "
                     f"run(s) {later} already depend on it. Inputs changed? Not overwriting.")
-            log.warning("run %d was recorded before with different sends; replacing it", run_no)
+            log.warning("run %d was recorded before with different sends; replacing it", run_no,
+                        extra=HISTORY)
         self.runs[run_no] = entry
         self._save()
         return REPLACED if old is not None else NEW

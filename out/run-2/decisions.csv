@@ -1,0 +1,19 @@
+lead_id,action,followup_no,next_due,reason,message
+L-501,SEND,2,2026-02-19,"Follow-up 2 due Sat 14 Feb, sent late today (our message of Wed 11 Feb, no reply)","Hi Divya, one thing that helps: we first write a short spec you confirm, and you test the script on your own chart before paying the balance. Shall we do a quick call? - Karan, Kestrel Code Labs"
+L-502,HUMAN,,,"Lead wrote on Sat 14 Feb and has no reply yet: ""Yes interested. How many days will it take and how do I pay the advance?"". Karan to reply",
+L-503,STOP,,,"Lead asked us to stop on Mon 9 Feb: ""msg mat karo yaar, mujhe nahi chahiye""",
+L-504,SEND,3,,"Follow-up 3 due Fri 13 Feb, sent late today (our message of Thu 5 Feb, no reply). Last follow-up","Hi Amit, is baare mein yeh mera last message hai. Koi pressure nahi, jab bhi ready ho, kabhi bhi message kar dena. - Karan, Kestrel Code Labs"
+L-505,STOP,,,"All 3 follow-ups sent after our message of Sat 31 Jan, no reply",
+L-506,STOP,,,"Lead has paid (Mon 9 Feb: ""Advance paid ₹3,000 via UPI. Pls check.""). No sales follow-ups",
+L-507,HUMAN,,,"Unclear if the lead wants us to stop or come back later: ""not now, leave it for now"". Karan to decide",
+L-508,SEND,1,2026-02-18,"Follow-up 1 due Mon 16 Feb, sending today (our message of Sat 14 Feb, no reply)","Hi Zoya, ₹7,000 wala quote kaisa laga? Chaho to ek short call pe baat kar lete hain. - Karan, Kestrel Code Labs"
+L-509,SEND,1,2026-02-17,"Follow-up 1 due Fri 13 Feb, sent late today (our message of Thu 12 Feb, no reply)","Hi Ritu, just checking in on my last message. Any questions? Happy to do a short call. - Karan, Kestrel Code Labs"
+L-510,HUMAN,,,Broken data: chats.json message #2: bad timestamp '2026-02-32T16:00:00+05:30' (day 32 must be in range 1..28 for month 2 in year 2026),
+L-511,STOP,,,"Lead asked us to stop on Sat 7 Feb: ""no more msgs pls. thx""",
+L-512,WAIT,1,2026-02-17,Follow-up 1 due Tue 17 Feb (1 working day after our message of Mon 16 Feb),
+L-513,WAIT,3,2026-02-17,Follow-up 3 due Tue 17 Feb (7 working days after our message of Mon 9 Feb),
+L-514,WAIT,C,2026-03-02,Lead asked to come back next month on Sat 7 Feb. Come-back message due Mon 2 Mar,
+L-515,STOP,,,"Lead asked us to stop on Fri 6 Feb: ""Not interested. Please don't message me again.""",
+L-516,SEND,2,2026-02-19,"Follow-up 2 due Sat 14 Feb, sent late today (our message of Wed 11 Feb, no reply)","Hi Nikita, ek kaam ki baat: hum pehle short spec banate hain jo aap confirm karte ho, aur balance se pehle aap khud apne chart pe test kar lete ho. Ek quick call karein? - Karan, Kestrel Code Labs"
+L-517,SEND,2,2026-02-18,"Follow-up 2 due Fri 13 Feb, sent late today (our message of Tue 10 Feb, no reply)","Hi Prakash, ek kaam ki baat: hum pehle short spec banate hain jo aap confirm karte ho, aur balance se pehle aap khud apne chart pe test kar lete ho. Ek quick call karein? - Karan, Kestrel Code Labs"
+L-518,STOP,,,"Lead asked us to stop on Fri 13 Feb: ""band karo ye messages please""",

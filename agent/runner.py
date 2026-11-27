@@ -25,11 +25,21 @@ CSV_COLUMNS = ["lead_id", "action", "followup_no", "next_due", "reason", "messag
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def setup_logging(log_file: Path) -> list[logging.Handler]:
-    log_file.parent.mkdir(parents=True, exist_ok=True)
-    fmt = logging.Formatter("%(asctime)s %(levelname)-7s %(name)s: %(message)s")
-    file_h = logging.FileHandler(log_file, encoding="utf-8")
-    file_h.setFormatter(fmt)
+class NotHistoryOnly(logging.Filter):
+    def filter(self, record):
+        return not getattr(record, "history_only", False)
+
+
+def setup_logging(run_log: Path, history_log: Path) -> list[logging.Handler]:
+    """run.log: rewritten each run, no clock times, so a re-run gives the same file.
+    history log: appended, with clock times and first-run / re-run lines (git-ignored)."""
+    run_log.parent.mkdir(parents=True, exist_ok=True)
+    history_log.parent.mkdir(parents=True, exist_ok=True)
+    file_h = logging.FileHandler(run_log, mode="w", encoding="utf-8")
+    file_h.setFormatter(logging.Formatter("%(levelname)-7s %(name)s: %(message)s"))
+    file_h.addFilter(NotHistoryOnly())
+    hist_h = logging.FileHandler(history_log, mode="a", encoding="utf-8")
+    hist_h.setFormatter(logging.Formatter("%(asctime)s %(levelname)-7s %(name)s: %(message)s"))
     stream = sys.stderr
     if hasattr(stream, "reconfigure"):
         try:
@@ -41,8 +51,16 @@ def setup_logging(log_file: Path) -> list[logging.Handler]:
     root = logging.getLogger("followup")
     root.setLevel(logging.INFO)
     root.addHandler(file_h)
+    root.addHandler(hist_h)
     root.addHandler(console_h)
-    return [file_h, console_h]
+    return [file_h, hist_h, console_h]
+
+
+def _shown(path: Path) -> str:
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def decisions_csv(decisions, messages: dict[str, str]) -> str:
@@ -74,7 +92,7 @@ def run(run_no: int, data_dir: Path, out_dir: Path, state_path: Path, at_text: s
     if at_text:
         run_cfg = replace(run_cfg, at=parse_ts(at_text))
     at = run_cfg.at
-    log.info("=== run %d at %s, data %s", run_no, at.isoformat(), data_dir)
+    log.info("=== run %d at %s, data %s", run_no, at.isoformat(), _shown(data_dir))
 
     state = State(state_path).load()
     state.check_order(run_no, sorted(runs))
@@ -110,9 +128,10 @@ def run(run_no: int, data_dir: Path, out_dir: Path, state_path: Path, at_text: s
     write_text(run_out / "outbox.jsonl", outbox_jsonl(run_no, recorded))
 
     counts = {a: sum(d.action == a for d in decisions) for a in ("SEND", "WAIT", "STOP", "HUMAN")}
-    log.info("run %d done (%s): %s. Outbox has %d messages; %d new this time.",
-             run_no, "first run" if status != "same" else "re-run", counts, len(recorded),
-             0 if status == "same" else len(recorded))
+    log.info("run %d done: %s. Outbox has %d messages.", run_no, counts, len(recorded))
+    log.info("run %d was a %s: %d new messages sent this time.", run_no,
+             "re-run" if status == "same" else "first run",
+             0 if status == "same" else len(recorded), extra={"history_only": True})
     return 0
 
 
@@ -123,9 +142,12 @@ def main(argv=None) -> int:
     p.add_argument("--data-dir", type=Path, default=ROOT / "data" / "batch-afternoon")
     p.add_argument("--out-dir", type=Path, default=ROOT / "out")
     p.add_argument("--state", type=Path, default=ROOT / "state" / "sent.json")
+    p.add_argument("--history-log", type=Path, default=None,
+                   help="append-only log with clock times (default: logs/followup.log)")
     args = p.parse_args(argv)
 
-    handlers = setup_logging(args.out_dir / f"run-{args.run}" / "run.log")
+    handlers = setup_logging(args.out_dir / f"run-{args.run}" / "run.log",
+                             args.history_log or args.out_dir.parent / "logs" / "followup.log")
     try:
         return run(args.run, args.data_dir, args.out_dir, args.state, args.at)
     except LoadError as e:

@@ -35,8 +35,9 @@ class RunnerTestCase(unittest.TestCase):
 
     def files(self, n):
         d = self.out / f"run-{n}"
-        return ((d / "decisions.csv").read_text(encoding="utf-8"),
-                (d / "outbox.jsonl").read_text(encoding="utf-8"))
+        return ((d / "decisions.csv").read_bytes().decode("utf-8"),
+                (d / "outbox.jsonl").read_bytes().decode("utf-8"),
+                (d / "run.log").read_bytes().decode("utf-8"))
 
     def outbox_lines(self, n):
         return self.files(n)[1].splitlines()
@@ -48,8 +49,12 @@ class TestReRun(RunnerTestCase):
         first = self.files(1)
         self.assertEqual(len(self.outbox_lines(1)), 6)
         self.assertEqual(self.go(1), 0)
-        self.assertEqual(self.files(1), first)
+        self.assertEqual(self.files(1), first)  # csv, outbox and run.log byte-identical
         self.assertTrue(any("re-run, nothing new sent" in line for line in self.logs))
+        self.assertNotIn("re-run", first[2])
+        history = (self.tmp / "logs" / "followup.log").read_text(encoding="utf-8")
+        self.assertEqual(history.count("was a first run"), 1)
+        self.assertEqual(history.count("was a re-run"), 1)
 
     def test_run_2_again_after_run_3_is_unchanged(self):
         for n in (1, 2, 3):
