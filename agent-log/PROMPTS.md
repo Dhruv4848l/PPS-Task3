@@ -132,3 +132,13 @@ Yes, step 6
 **Done:** Built step 6: text classifiers (`agent/classify.py`: stop, paid, next month, unclear, language, price) and the decision engine (`agent/decide.py`, rules 8→13, then 4–7 and rule 2). All 18 leads × 3 runs match the PLAN.md tables. Part D2 checked by hand from the printed tables. Fixed "1 working days" in the reason text. 47 tests pass.
 **Files:** `agent/classify.py`, `agent/decide.py`, `tests/test_decide.py`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, a classifier check on every real message, `python -m unittest` (47 OK), a decision table print for runs 1–3, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 9 — Fri Nov 27 16:45:34 IST 2026
+
+```text
+Yes, step 7
+```
+
+**Done:** Built step 7: the sent-state record (`agent/state.py`, state/sent.json keyed by run, atomic writes, run-order and conflict checks) plus the runner and CLI (`agent/runner.py`, `followup.py`). Message text is still a placeholder until step 8. Part D4 checked by hand with the CLI, writing to the scratchpad: run 1 twice, 1→2→3 then run 2 again, and delete out/ but keep state all give identical files and 0 new outbox lines; the broken copy makes only L-507 (and L-510) HUMAN and logs it. 56 tests pass.
+**Files:** `agent/state.py`, `agent/runner.py`, `agent/messages.py` (placeholder), `followup.py`, `tests/test_runner.py`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -m unittest` (56 OK), `python followup.py --run 1/2/3` with scratchpad `--out-dir`/`--state`, `md5sum` comparisons, `git commit -F .git/COMMIT_DRAFT.txt`.
