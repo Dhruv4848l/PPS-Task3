@@ -48,3 +48,57 @@ When the setup is done, reply "Setup done" and wait for my next message.
 **Done:** Ran `git init` here. Git name/email already set globally, so no repo-level config was added. Created `.gitignore` and `agent-log/PROMPTS.md`, then committed all files as "Setup".
 **Files:** `.gitignore`, `agent-log/PROMPTS.md` (new); `AGENT-SETUP-PROMPT.md`, `HANDOUT.md`, `data/` (committed unchanged).
 **Commands:** `date`, `git init`, `git config user.name`, `git config user.email`, `git add -A`, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 2 — Fri Nov 27 16:30:56 IST 2026
+
+```text
+Read HANDOUT.md and everything in data/batch-afternoon/ (followup_rules.md, chats.json, new_messages.json, run_dates.json). Do not write code yet. Write PLAN.md and show it to me.
+
+My plan, put it into PLAN.md and tell me where it is wrong or missing something:
+1. Python, standard library only. Messages from templates, no LLM needed.
+2. Date engine: working days Mon-Sat, hours 10:00-19:00 IST, "N working days after" skips Sundays and ignores time of day, next sendable date. Unit tests from the rule examples (Saturday + 1 working day = Monday).
+3. Load and validate chats.json, and from run 2 also new_messages.json (including new leads). Bad data (for example an impossible date) goes to HUMAN with a log entry, the run never crashes.
+4. Decision engine in the priority order of the rules: broken data (8) > stop request in any language (9) > paid (10) > unclear (11) > lead's last message has no reply (12) > come back next month (13), then the follow-up schedule (4-7): 1, 3, 7 working days after the start message, the late-send rule, max 3, reset when the lead replies.
+5. State file state/sent.json: records what was sent in each run, so a re-run sends nothing twice and later runs know the history. Each message counts as sent at its run's time.
+6. Messages: English or Hinglish to match the lead, short, signed "Karan, Kestrel Code Labs", never promise profit, accuracy or a delivery date. Follow-up 1 mentions the price if our last message had one.
+7. One command per run: python followup.py --run 1 (and 2, 3). Outputs out/run-<n>/decisions.csv, outbox.jsonl and a log file. Re-running a run gives identical output and no new outbox lines.
+8. Before building, list for every lead in run 1 the action you expect and why, so I can check it against the rules.
+9. List anything unclear in followup_rules.md as questions for me.
+```
+
+**Done:** Read HANDOUT.md and all four files in data/batch-afternoon/. Wrote PLAN.md: your 9 points with review notes, expected decisions per lead for run 1 (plus drafts for runs 2–3), and 9 open questions. No code, no commit yet.
+**Files:** `PLAN.md` (new), `agent-log/PROMPTS.md`.
+**Commands:** `date`, `cat` on HANDOUT.md and the data files.
+
+## Prompt 3 — Fri Nov 27 16:33:57 IST 2026
+
+```text
+## 4. Then
+- Read PLAN.md and the expected-decision list. **Correct at least one thing.** Check it against `TEST-CHECKLIST.md` Part D (the trap table). That correction is logged, and it counts toward the coding-agent point.
+- Build step by step, in the order of the TRACKER steps for Task 3. After each step, run the matching Part D checks **yourself**.
+- At the end, write `AGENT-NOTES.md` (one real correction), `/export` the chat into `agent-log/`, and make the final commit.
+```
+
+**Done:** Nothing built. This text reads as steps for the user (correct the plan, run the Part D checks, /export). Asked the user for their correction before building, and didn't open TEST-CHECKLIST.md or TRACKER.md.
+**Files:** `agent-log/PROMPTS.md`.
+**Commands:** `date`, `ls` of this folder and the parent folder.
+
+## Prompt 4 — Fri Nov 27 16:34:49 IST 2026
+
+```text
+Compare section 10 of PLAN.md with the Part D trap table, and send me what's wrong plus your answers to the open questions in section 11. I'll fix PLAN.md, log the correction and commit it.
+```
+
+**Done:** Read Part D of ../TEST-CHECKLIST.md and compared it with PLAN.md section 10. All Part D traps match the plan. Found 2 gaps elsewhere in the plan (missing `messages` key validation, and the "delete outputs, keep state" re-run check), and proposed answers to the section 11 questions. PLAN.md not edited.
+**Files:** `agent-log/PROMPTS.md`.
+**Commands:** `date`, `grep`/read of ../TEST-CHECKLIST.md Part D.
+
+## Prompt 5 — Fri Nov 27 16:35:41 IST 2026
+
+```text
+Yes, apply and commit
+```
+
+**Done:** Added the 2 Part D gaps to PLAN.md (sections 3 and 5), plus a Part D check note (10b) and the chosen answers to the section 11 questions. Committed PLAN.md with prompts 2–5.
+**Files:** `PLAN.md`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, `git add -A`, `git commit -F .git/COMMIT_DRAFT.txt`.
