@@ -102,3 +102,13 @@ Yes, apply and commit
 **Done:** Added the 2 Part D gaps to PLAN.md (sections 3 and 5), plus a Part D check note (10b) and the chosen answers to the section 11 questions. Committed PLAN.md with prompts 2–5.
 **Files:** `PLAN.md`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, `git add -A`, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 6 — Fri Nov 27 16:36:31 IST 2026
+
+```text
+Yes, start step 1
+```
+
+**Done:** Read the Task 3 steps in ../TRACKER.md. Steps 1–3 were already done, so I built step 4: the date engine (`agent/dates.py`), with 26 unit tests covering the Part D1 cases. All tests pass.
+**Files:** `agent/__init__.py`, `agent/dates.py`, `tests/__init__.py`, `tests/test_dates.py`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -m unittest -v tests.test_dates`, `git commit -F .git/COMMIT_DRAFT.txt`.
