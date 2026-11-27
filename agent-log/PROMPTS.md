@@ -112,3 +112,13 @@ Yes, start step 1
 **Done:** Read the Task 3 steps in ../TRACKER.md. Steps 1–3 were already done, so I built step 4: the date engine (`agent/dates.py`), with 26 unit tests covering the Part D1 cases. All tests pass.
 **Files:** `agent/__init__.py`, `agent/dates.py`, `tests/__init__.py`, `tests/test_dates.py`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -m unittest -v tests.test_dates`, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 7 — Fri Nov 27 16:38:55 IST 2026
+
+```text
+Yes, step 5
+```
+
+**Done:** Built step 5: the loader and validation (`agent/loader.py`). Bad data is logged and flagged on that lead only; an unreadable file raises LoadError. Messages after the run time are ignored. Added 10 loader tests (36 total, all pass). Part D checks done by hand: L-510 is flagged and the other 16 leads are clean; a copy with L-507's `messages` key removed flags only L-507 and L-510, and all 17 leads still load.
+**Files:** `agent/loader.py`, `tests/test_loader.py`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, `python -m unittest tests.test_loader tests.test_dates`, a Python check script on the real data and a broken copy in the scratchpad, `git commit -F .git/COMMIT_DRAFT.txt`.
