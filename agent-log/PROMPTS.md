@@ -206,3 +206,13 @@ Please fix the paid detection in agent/classify.py. I tested “When does the re
 **Correction:** User found that paid detection treated a question about a future payment as paid (wrong STOP under rule 10). Fixed as above.
 **Files:** `agent/classify.py`, `tests/test_decide.py`, `AGENT-NOTES.md`, `README.md`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, a reproduction script, `python -m pytest -q` (68 passed), regression tests run against the HEAD classify.py (6 failed), `python followup.py --run 1/2/3`, `git status`, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 16 — Fri Nov 27 17:03:00 IST 2026
+
+```text
+then continue with the final step i.e. 12
+```
+
+**Done:** Step 12, part 1. The GitHub CLI isn't installed and there's no remote. Exported this chat with the app's transcript export (the equivalent of /export; zip in Downloads) and checked it for secrets: no keys or tokens, but the Claude account email appeared 3 times. User's answers to the agent's questions: "Redact it" and "I create repo, you push". Saved a redacted copy to `agent-log/chat-export/transcript.jsonl` and a readable `agent-log/chat.md`. Final commit made. The push waits for the user's private repo URL.
+**Files:** `agent-log/chat.md`, `agent-log/chat-export/transcript.jsonl` (new), `agent-log/PROMPTS.md`.
+**Commands:** `date`, `git remote -v`, `gh --version` (not found), session transcript export, `unzip`, grep for emails and keys, a converter script in the scratchpad, `python -m pytest -q`, `git commit -F .git/COMMIT_DRAFT.txt`.
