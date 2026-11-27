@@ -122,3 +122,13 @@ Yes, step 5
 **Done:** Built step 5: the loader and validation (`agent/loader.py`). Bad data is logged and flagged on that lead only; an unreadable file raises LoadError. Messages after the run time are ignored. Added 10 loader tests (36 total, all pass). Part D checks done by hand: L-510 is flagged and the other 16 leads are clean; a copy with L-507's `messages` key removed flags only L-507 and L-510, and all 17 leads still load.
 **Files:** `agent/loader.py`, `tests/test_loader.py`, `agent-log/PROMPTS.md`.
 **Commands:** `date`, `python -m unittest tests.test_loader tests.test_dates`, a Python check script on the real data and a broken copy in the scratchpad, `git commit -F .git/COMMIT_DRAFT.txt`.
+
+## Prompt 8 — Fri Nov 27 16:41:06 IST 2026
+
+```text
+Yes, step 6
+```
+
+**Done:** Built step 6: text classifiers (`agent/classify.py`: stop, paid, next month, unclear, language, price) and the decision engine (`agent/decide.py`, rules 8→13, then 4–7 and rule 2). All 18 leads × 3 runs match the PLAN.md tables. Part D2 checked by hand from the printed tables. Fixed "1 working days" in the reason text. 47 tests pass.
+**Files:** `agent/classify.py`, `agent/decide.py`, `tests/test_decide.py`, `agent-log/PROMPTS.md`.
+**Commands:** `date`, a classifier check on every real message, `python -m unittest` (47 OK), a decision table print for runs 1–3, `git commit -F .git/COMMIT_DRAFT.txt`.
